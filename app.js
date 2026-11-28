@@ -4,8 +4,8 @@
   const auth = firebase.auth();
   const db = firebase.firestore();
 
-  // Mantener la sesión solo mientras la pestaña esté abierta
-  auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
+  // Mantener la sesión solo en memoria; al recargar se solicitarán credenciales.
+  auth.setPersistence(firebase.auth.Auth.Persistence.NONE)
     .then(() => {
       console.log("Persistencia de sesión configurada");
     })
