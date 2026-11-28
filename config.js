@@ -1,26 +1,19 @@
-/**
- * ARCHIVO DE CONFIGURACIÓN DE LA TIENDA Y CONEXIÓN EN LA NUBE
- * -----------------------------------------------------------
- * 1. Cambia WHATSAPP_NUMBER por el número real de la tienda (con indicativo 57 para Colombia).
- * 2. Cuando conectes Firebase o Supabase, pega aquí tus credenciales públicas (apiKey, projectId, etc.)
- *    y activa USE_CLOUD_BACKEND = true.
- */
-
 const STORE_CONFIG = {
-  STORE_NAME: "Mi Catálogo",
-  WHATSAPP_NUMBER: "573148108581", // Indicativo 57 + número sin espacios ni '+'
-  CURRENCY: "COP",
+  // 1. Datos de la tienda
+  STORE_NAME: "Papelería y Variedades LA MARQUESA",
+  WHATSAPP_NUMBER: "573045254443", // Indicativo 57 + 10 dígitos del celular, sin espacios ni '+'
 
-  // Cambia a true cuando conectes Firebase o Supabase
-  USE_CLOUD_BACKEND: false,
+  // 2. Credenciales de Cloudinary (Fase 2)
+  CLOUDINARY_CLOUD_NAME: "gopcdzik",
+  CLOUDINARY_UPLOAD_PRESET: "catalogo_unsigned",
 
-  // Ejemplo de configuración para Firebase (reemplazar con los datos de tu consola Firebase)
+  // 3. Credenciales de Firebase (Fase 3)
   FIREBASE_CONFIG: {
-    apiKey: "TU_API_KEY_AQUI",
-    authDomain: "tu-proyecto.firebaseapp.com",
-    projectId: "tu-proyecto",
-    storageBucket: "tu-proyecto.appspot.com",
-    messagingSenderId: "000000000000",
-    appId: "1:000000000000:web:abcdef123456"
+    apiKey: "AIzaSyB24qAOz7yL6Tqj-a7gFL-LpCrTwhsHmd4",
+    authDomain: "catalogo-la-marquesa-6366c.firebaseapp.com",
+    projectId: "catalogo-la-marquesa-6366c",
+    storageBucket: "catalogo-la-marquesa-6366c.firebasestorage.app",
+    messagingSenderId: "939649513102",
+    appId: "1:939649513102:web:a1ae14a63e19b163983bdf"
   }
 };
