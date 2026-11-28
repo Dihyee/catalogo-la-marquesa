@@ -80,20 +80,42 @@ function renderSections() {
     activeSection = "Todas";
   }
 
-  container.innerHTML = allTabs.map(sec => {
-    const isActive = activeSection === sec;
-    return `
-      <button
-        onclick="selectSection('${sec.replace(/'/g, "\'")}')"
-        class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition ${
-          isActive
-            ? "bg-slate-900 text-white shadow-xs"
-            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-        }">
-        ${sec}
-      </button>
-    `;
-  }).join("");
+  container.innerHTML = `
+    <button
+      onclick="selectSection('Todas')"
+      class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition ${
+        activeSection === "Todas"
+          ? "bg-slate-900 text-white shadow-xs"
+          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+      }">
+      Todas
+    </button>
+    ${sections.map(section => {
+      const isActive = activeSection === section.name;
+      return `
+        <div class="inline-flex items-center gap-1">
+          <button
+            onclick="selectSection('${section.name.replace(/'/g, "\\'")}')"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition ${
+              isActive
+                ? "bg-slate-900 text-white shadow-xs"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+            }">
+            ${section.name}
+          </button>
+          ${currentAdmin ? `
+            <button
+              type="button"
+              onclick="deleteSection('${section.id}')"
+              aria-label="Eliminar sección ${section.name}"
+              title="Eliminar sección"
+              class="text-red-600 hover:text-red-700 text-sm font-bold px-1"
+            >×</button>
+          ` : ""}
+        </div>
+      `;
+    }).join("")}
+  `;
 }
 
 function selectSection(sec) {
@@ -280,6 +302,7 @@ auth.onAuthStateChanged(user => {
   } else {
     adminBar.classList.add("hidden");
   }
+  renderSections();
   renderProducts();
 });
 
@@ -486,6 +509,31 @@ async function deleteProduct(id) {
   } catch (err) {
     console.error(err);
     alert("No se pudo eliminar el producto. Verifica que tu sesión siga activa.");
+  }
+}
+
+async function deleteSection(id) {
+  if (!currentAdmin) return;
+
+  const section = sections.find(item => item.id === id);
+  if (!section) return;
+
+  try {
+    const productsInSection = await db.collection("products")
+      .where("category", "==", section.name)
+      .limit(1)
+      .get();
+
+    if (!productsInSection.empty) {
+      alert(`No se puede eliminar "${section.name}" porque todavía tiene productos. Cambia esos productos a otra sección o elimínalos primero.`);
+      return;
+    }
+
+    if (!confirm(`¿Seguro que deseas eliminar la sección "${section.name}"?`)) return;
+    await db.collection("sections").doc(id).delete();
+  } catch (err) {
+    console.error(err);
+    alert("No se pudo eliminar la sección. Verifica que tu sesión siga activa.");
   }
 }
 
