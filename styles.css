@@ -502,7 +502,7 @@ footer button { transition: color var(--lm-transition); }
       rgb(255 246 223 / 22%) 18%,
       transparent 40%
     ),
-    url("banner-papeleria.jpg");
+    url("banner-papeleria.png");
   background-position: center, center right;
   background-size: 100% 100%, cover;
   background-repeat: no-repeat;
@@ -531,7 +531,7 @@ footer button { transition: color var(--lm-transition); }
     position: relative;
     inset: auto;
     min-height: 210px;
-    background-image: url("banner-papeleria.jpg");
+    background-image: url("banner-papeleria.png");
     background-position: center;
     background-size: cover;
   }
