@@ -479,7 +479,7 @@ footer button { transition: color var(--lm-transition); }
 .lm-hero h2 span {
   display: inline-block;
   margin-top: 5px;
-  padding: 2px 13px 8px;
+  padding: 2px 8px 8px 2px;
   border-radius: 15px;
   background: #ffdf83;
 }
@@ -490,36 +490,6 @@ footer button { transition: color var(--lm-transition); }
   font-size: clamp(1rem, 1.7vw, 1.25rem);
 }
 
-.lm-hero-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 12px 23px;
-  border-radius: var(--lm-radius-pill);
-  background: linear-gradient(
-    135deg,
-    var(--lm-primary),
-    var(--lm-primary-hover)
-  );
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 8px 18px rgb(159 105 0 / .18);
-  transition: transform var(--lm-transition),
-              box-shadow var(--lm-transition);
-}
-
-.lm-hero-button svg {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 auto;
-}
-
-.lm-hero-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 22px rgb(159 105 0 / .24);
-}
 
 .lm-hero-art {
   position: absolute;
@@ -561,7 +531,7 @@ footer button { transition: color var(--lm-transition); }
     position: relative;
     inset: auto;
     min-height: 210px;
-    background-image: url("assets/banner-papeleria.jpg");
+    background-image: url("banner-papeleria.jpg");
     background-position: center;
     background-size: cover;
   }
