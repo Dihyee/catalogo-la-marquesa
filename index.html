@@ -34,12 +34,12 @@
   </div>
 
   <!-- ENCABEZADO PÚBLICO -->
-  <header class="bg-white border-b border-slate-200">
+  <header class="bg-[#f9e5a7] border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 id="store-title" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Catálogo de Productos</h1>
-          <p class="text-sm text-slate-500 mt-1">Explora nuestros artículos disponibles y consulta directamente por WhatsApp.</p>
+          <p class="text-sm text-slate-500 mt-1">Catálogo de Productos.</p>
         </div>
 
         <!-- Buscador -->
@@ -55,12 +55,6 @@
           </svg>
         </div>
       </div>
-
-      <!-- Filtros por Sección / Categoría -->
-      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pt-5 pb-1 no-scrollbar">
-        <!-- Renderizado dinámico -->
-      </div>
-    </div>
   </header>
 
           
@@ -101,6 +95,18 @@
     ></div>
   </section>
 
+<!-- Filtros por Sección / Categoría -->
+<div class="px-6">
+  <div class="flex justify-center">
+    <div
+      id="category-filters"
+      class="flex w-fit max-w-full items-center justify-center gap-2
+             overflow-x-auto pt-5 pb-1 no-scrollbar"
+    >
+      <!-- Renderizado dinámico -->
+    </div>
+  </div>
+</div>
 
   <!-- CUADRÍCULA DE PRODUCTOS -->
   <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
