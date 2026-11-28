@@ -5,33 +5,41 @@
    ========================================================= */
 
 /* 1. TOKENS: modifica aquí la identidad visual de la tienda */
+
 :root {
   color-scheme: light;
+
   --lm-font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --lm-primary: #4f46e5;
-  --lm-primary-hover: #4338ca;
-  --lm-primary-soft: #eef2ff;
-  --lm-primary-text: #4f46e5;
+  /* Identidad de La Marquesa */
+  --lm-primary: #c58a00;
+  --lm-primary-hover: #a96f00;
+  --lm-primary-soft: #fff0bd;
+  --lm-primary-text: #a96f00;
 
-  --lm-success: #059669;
-  --lm-success-hover: #047857;
+  /* Colores funcionales */
+  --lm-success: #16834a;
+  --lm-success-hover: #116b3c;
   --lm-danger: #dc2626;
   --lm-danger-soft: #fef2f2;
 
-  --lm-page: #f8fafc;
+  /* Fondos */
+  --lm-page: #fffdf8;
   --lm-surface: #ffffff;
-  --lm-surface-muted: #f1f5f9;
-  --lm-surface-soft: #f8fafc;
+  --lm-surface-muted: #fff8e8;
+  --lm-surface-soft: #fffaf0;
 
-  --lm-text: #1e293b;
-  --lm-text-strong: #0f172a;
-  --lm-text-muted: #64748b;
-  --lm-text-subtle: #94a3b8;
+  /* Textos */
+  --lm-text: #292721;
+  --lm-text-strong: #1c1b18;
+  --lm-text-muted: #777164;
+  --lm-text-subtle: #a39a89;
 
-  --lm-border: #e2e8f0;
-  --lm-border-strong: #cbd5e1;
+  /* Bordes */
+  --lm-border: #eee5d3;
+  --lm-border-strong: #d9c9a7;
 
+  /* Formas */
   --lm-radius-sm: .5rem;
   --lm-radius-md: .75rem;
   --lm-radius-lg: 1rem;
@@ -39,13 +47,15 @@
   --lm-radius-2xl: 1.5rem;
   --lm-radius-pill: 999px;
 
-  --lm-shadow-sm: 0 1px 2px rgb(15 23 42 / .06);
-  --lm-shadow-md: 0 4px 12px rgb(15 23 42 / .08);
-  --lm-shadow-lg: 0 18px 45px rgb(15 23 42 / .18);
+  /* Sombras */
+  --lm-shadow-sm: 0 1px 3px rgb(28 27 24 / .06);
+  --lm-shadow-md: 0 5px 14px rgb(28 27 24 / .09);
+  --lm-shadow-lg: 0 18px 45px rgb(28 27 24 / .18);
 
   --lm-transition: 180ms ease;
-  --lm-focus: 0 0 0 3px rgb(79 70 229 / .18);
+  --lm-focus: 0 0 0 3px rgb(197 138 0 / .22);
 }
+
 
 /* 2. Base */
 html { scroll-behavior: smooth; }
@@ -65,49 +75,165 @@ img { display: block; max-width: 100%; }
 
 /* 3. Reasignación de paleta Tailwind a tokens del proyecto.
    Así se conserva el HTML/JS existente y se cambia el tema aquí. */
-.bg-white { background-color: var(--lm-surface) !important; }
-.bg-slate-50 { background-color: var(--lm-page) !important; }
-.bg-slate-100 { background-color: var(--lm-surface-muted) !important; }
-.bg-slate-800 { background-color: #1e293b !important; }
-.bg-slate-900 { background-color: var(--lm-text-strong) !important; }
-.bg-indigo-50 { background-color: var(--lm-primary-soft) !important; }
-.bg-indigo-600 { background-color: var(--lm-primary) !important; }
-.bg-emerald-400 { background-color: #34d399 !important; }
-.bg-emerald-600 { background-color: var(--lm-success) !important; }
-.bg-red-50 { background-color: var(--lm-danger-soft) !important; }
-.bg-red-600 { background-color: var(--lm-danger) !important; }
-.bg-transparent { background-color: transparent !important; }
 
-.text-white { color: #fff !important; }
-.text-slate-300 { color: #cbd5e1 !important; }
-.text-slate-400 { color: var(--lm-text-subtle) !important; }
-.text-slate-500 { color: var(--lm-text-muted) !important; }
-.text-slate-600 { color: #475569 !important; }
-.text-slate-700 { color: #334155 !important; }
-.text-slate-800 { color: var(--lm-text) !important; }
-.text-slate-900 { color: var(--lm-text-strong) !important; }
-.text-indigo-600 { color: var(--lm-primary-text) !important; }
-.text-red-500, .text-red-600 { color: var(--lm-danger) !important; }
+/* 3. PALETA TAILWIND ADAPTADA A LA MARCA */
 
-.border-slate-100 { border-color: #f1f5f9 !important; }
-.border-slate-200, .border-slate-200\/80 { border-color: var(--lm-border) !important; }
-.border-slate-300 { border-color: var(--lm-border-strong) !important; }
-.border-slate-700 { border-color: #334155 !important; }
-.border-indigo-500 { border-color: var(--lm-primary) !important; }
-.border-t-indigo-600 { border-top-color: var(--lm-primary) !important; }
+.bg-white {
+  background-color: var(--lm-surface) !important;
+}
 
-.hover\:bg-indigo-500:hover { background-color: var(--lm-primary-hover) !important; }
-.hover\:bg-indigo-700:hover { background-color: var(--lm-primary-hover) !important; }
-.hover\:bg-emerald-700:hover { background-color: var(--lm-success-hover) !important; }
-.hover\:bg-slate-200:hover { background-color: #e2e8f0 !important; }
-.hover\:bg-slate-700:hover { background-color: #334155 !important; }
-.hover\:bg-slate-800:hover { background-color: #1e293b !important; }
-.hover\:bg-red-100:hover { background-color: #fee2e2 !important; }
-.hover\:text-red-700:hover { color: #b91c1c !important; }
-.hover\:text-slate-600:hover { color: #475569 !important; }
-.hover\:text-white:hover { color: #fff !important; }
-.focus\:border-indigo-500:focus { border-color: var(--lm-primary) !important; }
-.focus\:ring-indigo-500:focus { --tw-ring-color: var(--lm-primary) !important; }
+.bg-slate-50 {
+  background-color: var(--lm-page) !important;
+}
+
+.bg-slate-100 {
+  background-color: var(--lm-surface-muted) !important;
+}
+
+.bg-slate-800,
+.bg-slate-900 {
+  background-color: var(--lm-text-strong) !important;
+}
+
+.bg-indigo-50 {
+  background-color: var(--lm-primary-soft) !important;
+}
+
+.bg-indigo-600 {
+  background-color: var(--lm-primary) !important;
+}
+
+.bg-emerald-400 {
+  background-color: #34d399 !important;
+}
+
+.bg-emerald-600 {
+  background-color: var(--lm-success) !important;
+}
+
+.bg-red-50 {
+  background-color: var(--lm-danger-soft) !important;
+}
+
+.bg-red-600 {
+  background-color: var(--lm-danger) !important;
+}
+
+.bg-transparent {
+  background-color: transparent !important;
+}
+
+/* Textos */
+.text-white {
+  color: #fff !important;
+}
+
+.text-slate-300 {
+  color: #d6d3cd !important;
+}
+
+.text-slate-400 {
+  color: var(--lm-text-subtle) !important;
+}
+
+.text-slate-500 {
+  color: var(--lm-text-muted) !important;
+}
+
+.text-slate-600,
+.text-slate-700 {
+  color: #5c574c !important;
+}
+
+.text-slate-800 {
+  color: var(--lm-text) !important;
+}
+
+.text-slate-900 {
+  color: var(--lm-text-strong) !important;
+}
+
+.text-indigo-600,
+.text-indigo-900 {
+  color: var(--lm-primary-text) !important;
+}
+
+.text-red-500,
+.text-red-600 {
+  color: var(--lm-danger) !important;
+}
+
+/* Bordes */
+.border-slate-100,
+.border-slate-200,
+.border-slate-200\/80 {
+  border-color: var(--lm-border) !important;
+}
+
+.border-slate-300 {
+  border-color: var(--lm-border-strong) !important;
+}
+
+.border-slate-700 {
+  border-color: #3b3933 !important;
+}
+
+.border-indigo-500,
+.border-indigo-600 {
+  border-color: var(--lm-primary) !important;
+}
+
+.border-t-indigo-600 {
+  border-top-color: var(--lm-primary) !important;
+}
+
+/* Hover */
+.hover\:bg-indigo-500:hover,
+.hover\:bg-indigo-700:hover {
+  background-color: var(--lm-primary-hover) !important;
+}
+
+.hover\:bg-emerald-700:hover {
+  background-color: var(--lm-success-hover) !important;
+}
+
+.hover\:bg-slate-200:hover {
+  background-color: var(--lm-primary-soft) !important;
+}
+
+.hover\:bg-slate-700:hover,
+.hover\:bg-slate-800:hover {
+  background-color: #33312b !important;
+}
+
+.hover\:bg-red-100:hover {
+  background-color: #fee2e2 !important;
+}
+
+.hover\:text-red-700:hover {
+  color: var(--lm-danger) !important;
+}
+
+.hover\:text-slate-600:hover {
+  color: var(--lm-text) !important;
+}
+
+.hover\:text-white:hover {
+  color: #fff !important;
+}
+
+/* Focus y selección de variantes */
+.focus\:border-indigo-500:focus {
+  border-color: var(--lm-primary) !important;
+}
+
+.focus\:ring-indigo-500:focus {
+  --tw-ring-color: var(--lm-primary) !important;
+}
+
+.ring-indigo-200 {
+  --tw-ring-color: var(--lm-primary-soft) !important;
+}
 
 /* 4. Encabezado y navegación */
 header {
@@ -300,5 +426,157 @@ footer button { transition: color var(--lm-transition); }
   #product-modal > div, #detail-modal > div {
     max-height: 92vh;
     overflow-y: auto;
+  }
+}
+
+
+/* =====================================================
+   14. BANNER PRINCIPAL LA MARQUESA
+   ===================================================== */
+
+.lm-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  min-height: 320px;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    #fffaf0 0%,
+    #fff3d2 55%,
+    #f9e5a7 100%
+  );
+  border-bottom: 1px solid var(--lm-border);
+}
+
+.lm-hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  padding: 42px clamp(24px, 6vw, 96px);
+}
+
+.lm-hero-eyebrow {
+  margin: 0 0 10px;
+  color: var(--lm-primary-hover);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.lm-hero h2 {
+  margin: 0;
+  color: var(--lm-text-strong);
+  font-size: clamp(2rem, 4vw, 3.55rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.lm-hero h2 span {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 13px 8px;
+  border-radius: 15px;
+  background: #ffdf83;
+}
+
+.lm-hero-description {
+  margin: 16px 0 22px;
+  color: #49453c;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+}
+
+.lm-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 23px;
+  border-radius: var(--lm-radius-pill);
+  background: linear-gradient(
+    135deg,
+    var(--lm-primary),
+    var(--lm-primary-hover)
+  );
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgb(159 105 0 / .18);
+  transition: transform var(--lm-transition),
+              box-shadow var(--lm-transition);
+}
+
+.lm-hero-button svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.lm-hero-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgb(159 105 0 / .24);
+}
+
+.lm-hero-art {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 43%;
+  background-image:
+    linear-gradient(
+      90deg,
+      #fff6df 0%,
+      rgb(255 246 223 / 22%) 18%,
+      transparent 40%
+    ),
+    url("banner-papeleria.jpg");
+  background-position: center, center right;
+  background-size: 100% 100%, cover;
+  background-repeat: no-repeat;
+}
+
+/* Banner adaptable a celular */
+@media (max-width: 760px) {
+  .lm-hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .lm-hero-copy {
+    padding: 32px 24px 26px;
+  }
+
+  .lm-hero h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .lm-hero-description {
+    max-width: 26rem;
+  }
+
+  .lm-hero-art {
+    position: relative;
+    inset: auto;
+    min-height: 210px;
+    background-image: url("assets/banner-papeleria.jpg");
+    background-position: center;
+    background-size: cover;
+  }
+}
+
+@media (max-width: 420px) {
+  .lm-hero-copy {
+    padding: 27px 18px 22px;
+  }
+
+  .lm-hero h2 span {
+    padding-inline: 9px;
+  }
+
+  .lm-hero-art {
+    min-height: 170px;
   }
 }
