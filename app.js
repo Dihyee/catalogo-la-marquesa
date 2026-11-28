@@ -175,12 +175,12 @@ function renderProducts() {
       ? p.images[0]
       : "https://via.placeholder.com/400x400?text=Sin+Imagen";
 
-    const variantsDots = (p.variants && p.variants.length > 0)
-      ? `<div class="flex items-center gap-1.5 mt-2.5">
-          ${p.variants.slice(0, 6).map(v => `
-            <span class="w-3.5 h-3.5 rounded-full border border-slate-300 inline-block" style="background-color:${v.color}" title="${v.name}"></span>
+    const variantNames = (p.variants && p.variants.length > 0)
+      ? `<div class="flex flex-wrap gap-1.5 mt-2.5">
+          ${p.variants.slice(0, 3).map(v => `
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">${v.name}</span>
           `).join("")}
-          ${p.variants.length > 6 ? `<span class="text-[11px] text-slate-400">+${p.variants.length - 6}</span>` : ""}
+          ${p.variants.length > 3 ? `<span class="text-[11px] text-slate-400">+${p.variants.length - 3}</span>` : ""}
          </div>`
       : "";
 
@@ -205,7 +205,7 @@ function renderProducts() {
             <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">${p.category}</span>
             <h3 class="text-base font-semibold text-slate-900 mt-1 line-clamp-2">${p.name}</h3>
             <p class="text-lg font-bold text-slate-900 mt-2">${formatCOP(p.price)}</p>
-            ${variantsDots}
+            ${variantNames}
           </div>
         </div>
         ${adminControls ? `<div class="px-4 pb-4">${adminControls}</div>` : ""}
@@ -277,7 +277,6 @@ function updateDetailGalleryAndVariants() {
             ? "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold"
             : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
         }">
-        <span class="w-3.5 h-3.5 rounded-full border border-slate-300" style="background-color:${v.color}"></span>
         ${v.name}
       </button>
     `).join("");
@@ -461,8 +460,6 @@ function renderFormVariants() {
 
   container.innerHTML = formVariants.map((v, idx) => `
     <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
-      <input type="color" value="${v.color}" onchange="updateVariant(${idx}, 'color', this.value)"
-             class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent" title="Color visual" />
       <input type="text" value="${v.name}" placeholder="Nombre del tono (ej. Blanco Almendra)"
              oninput="updateVariant(${idx}, 'name', this.value)"
              class="flex-1 min-w-[140px] px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs outline-none" />
@@ -499,7 +496,7 @@ document.getElementById("btn-add-image-url").addEventListener("click", () => {
 });
 
 document.getElementById("btn-add-variant").addEventListener("click", () => {
-  formVariants.push({ name: "", color: "#6366f1", imageIndex: 0 });
+  formVariants.push({ name: "", imageIndex: 0 });
   renderFormVariants();
 });
 
