@@ -1,67 +1,26 @@
 /**
- * LÓGICA PRINCIPAL DEL CATÁLOGO Y PANEL DE ADMINISTRACIÓN
+ * LÓGICA DE PRODUCCIÓN: FIREBASE AUTH + FIRESTORE + CLOUDINARY
  */
 
-// Cuentas de demostración (En producción con Firebase/Supabase esto se valida en el servidor)
-const DEMO_ADMINS = [
-  { email: "admin1@tienda.com", pass: "Admin2026*" },
-  { email: "admin2@tienda.com", pass: "Tienda2026*" }
-];
+// Inicializar Firebase
+firebase.initializeApp(STORE_CONFIG.FIREBASE_CONFIG);
+const auth = firebase.auth();
+const db = firebase.firestore();
 
-// Datos iniciales de ejemplo (solo se usan si aún no hay datos guardados)
-const INITIAL_SECTIONS = ["Piñatería y Globos", "Capilar", "Papelería"];
+// Aplicar nombre de la tienda en encabezado y footer
+document.title = `${STORE_CONFIG.STORE_NAME} — Catálogo Digital`;
+document.getElementById("store-title").textContent = STORE_CONFIG.STORE_NAME;
+document.getElementById("footer-store-name").textContent = STORE_CONFIG.STORE_NAME;
 
-const INITIAL_PRODUCTS = [
-  {
-    id: "prod-1",
-    name: "Globo Sempertex R-9 x 50 unidades",
-    price: 18500,
-    category: "Piñatería y Globos",
-    images: [
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=700&q=80"
-    ],
-    variants: [
-      { name: "Surtido Pastel", color: "#f9a8d4", imageIndex: 0 },
-      { name: "Dorado Festivo", color: "#eab308", imageIndex: 1 },
-      { name: "Blanco Almendra", color: "#f5f5f4", imageIndex: 2 }
-    ]
-  },
-  {
-    id: "prod-2",
-    name: "Mascarilla Matizante Prokpil 300ml",
-    price: 28000,
-    category: "Capilar",
-    images: [
-      "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80"
-    ],
-    variants: [
-      { name: "Rojo Intenso", color: "#dc2626", imageIndex: 0 },
-      { name: "Perla / Plata", color: "#cbd5e1", imageIndex: 1 }
-    ]
-  },
-  {
-    id: "prod-3",
-    name: "Resma Papel Opalina Blanca x 100",
-    price: 22000,
-    category: "Papelería",
-    images: [
-      "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=700&q=80"
-    ],
-    variants: []
-  }
-];
-
-// Estado global de la aplicación
-let sections = JSON.parse(localStorage.getItem("catalogo_sections")) || [...INITIAL_SECTIONS];
-let products = JSON.parse(localStorage.getItem("catalogo_products")) || [...INITIAL_PRODUCTS];
+// Estado global
+let sections = [];
+let products = [];
 let activeSection = "Todas";
 let searchQuery = "";
-let currentAdmin = JSON.parse(sessionStorage.getItem("catalogo_admin")) || null;
+let currentAdmin = null;
+let isUploadingImages = false;
 
-// Estado temporal del formulario de producto
+// Estado temporal del formulario
 let formImages = [];
 let formVariants = [];
 
@@ -70,17 +29,49 @@ function formatCOP(value) {
   return "$ " + Number(value).toLocaleString("es-CO") + " COP";
 }
 
-function saveToStorage() {
-  localStorage.setItem("catalogo_sections", JSON.stringify(sections));
-  localStorage.setItem("catalogo_products", JSON.stringify(products));
+// ==========================================
+// ESCUCHA EN TIEMPO REAL DESDE FIRESTORE
+// ==========================================
+function initRealtimeListeners() {
+  // Escuchar secciones ordenadas alfabéticamente
+  db.collection("sections").orderBy("name").onSnapshot(
+    snapshot => {
+      sections = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      renderSections();
+      populateCategorySelect();
+    },
+    err => {
+      console.error("Error cargando secciones:", err);
+    }
+  );
+
+  // Escuchar productos ordenados por fecha de creación (más recientes primero)
+  db.collection("products").orderBy("createdAt", "desc").onSnapshot(
+    snapshot => {
+      products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      document.getElementById("loading-state").classList.add("hidden");
+      document.getElementById("products-grid").classList.remove("hidden");
+      renderProducts();
+    },
+    err => {
+      console.error("Error cargando productos:", err);
+      document.getElementById("loading-state").innerHTML =
+        `<p class="text-red-500 text-sm">Error conectando con la base de datos. Revisa config.js y las reglas de Firestore.</p>`;
+    }
+  );
 }
 
 // ==========================================
-// RENDERIZADO DEL CATÁLOGO Y SECCIONES
+// RENDERIZADO DE SECCIONES Y PRODUCTOS
 // ==========================================
 function renderSections() {
   const container = document.getElementById("category-filters");
-  const allTabs = ["Todas", ...sections];
+  const sectionNames = sections.map(s => s.name);
+  const allTabs = ["Todas", ...sectionNames];
+
+  if (!allTabs.includes(activeSection)) {
+    activeSection = "Todas";
+  }
 
   container.innerHTML = allTabs.map(sec => {
     const isActive = activeSection === sec;
@@ -111,8 +102,8 @@ function renderProducts() {
   const filtered = products.filter(p => {
     const matchSec = activeSection === "Todas" || p.category === activeSection;
     const q = searchQuery.toLowerCase();
-    const matchName = p.name.toLowerCase().includes(q);
-    const matchVariant = (p.variants || []).some(v => v.name.toLowerCase().includes(q));
+    const matchName = (p.name || "").toLowerCase().includes(q);
+    const matchVariant = (p.variants || []).some(v => (v.name || "").toLowerCase().includes(q));
     return matchSec && (matchName || matchVariant);
   });
 
@@ -204,7 +195,6 @@ function updateDetailGalleryAndVariants() {
 
   document.getElementById("detail-main-img").src = images[safeImgIdx];
 
-  // Miniaturas
   const thumbsContainer = document.getElementById("detail-thumbnails");
   thumbsContainer.innerHTML = images.map((img, idx) => `
     <button type="button" onclick="selectDetailImage(${idx})"
@@ -215,7 +205,6 @@ function updateDetailGalleryAndVariants() {
     </button>
   `).join("");
 
-  // Variantes / Tonos
   const variantsWrapper = document.getElementById("detail-variants-wrapper");
   const variantsList = document.getElementById("detail-variants-list");
   const variantNameLabel = document.getElementById("detail-selected-variant-name");
@@ -240,8 +229,7 @@ function updateDetailGalleryAndVariants() {
     variantsWrapper.classList.add("hidden");
   }
 
-  // Enlace dinámico WhatsApp
-  let message = `Hola, me interesa este producto de ${STORE_CONFIG.STORE_NAME}:\n\n*Producto:* ${p.name}\n`;
+  let message = `Hola, me interesa este producto de *${STORE_CONFIG.STORE_NAME}*:\n\n*Producto:* ${p.name}\n`;
   if (p.variants && p.variants.length > 0 && activeDetailVariantIndex >= 0) {
     message += `*Tono / Variante:* ${p.variants[activeDetailVariantIndex].name}\n`;
   }
@@ -272,54 +260,116 @@ function selectDetailImage(imgIdx) {
 }
 
 // ==========================================
-// AUTENTICACIÓN ADMINISTRATIVA
+// AUTENTICACIÓN REAL CON FIREBASE AUTH
 // ==========================================
-function syncAdminUI() {
+auth.onAuthStateChanged(user => {
+  currentAdmin = user;
   const adminBar = document.getElementById("admin-bar");
   const emailBadge = document.getElementById("admin-email-badge");
 
-  if (currentAdmin) {
+  if (user) {
     adminBar.classList.remove("hidden");
-    emailBadge.textContent = currentAdmin.email;
+    emailBadge.textContent = user.email;
   } else {
     adminBar.classList.add("hidden");
   }
   renderProducts();
-}
-
-document.getElementById("login-form").addEventListener("submit", e => {
-  e.preventDefault();
-  const email = document.getElementById("login-email").value.trim().toLowerCase();
-  const pass = document.getElementById("login-password").value;
-  const errorEl = document.getElementById("login-error");
-
-  const valid = DEMO_ADMINS.find(a => a.email.toLowerCase() === email && a.pass === pass);
-  if (!valid) {
-    errorEl.textContent = "Credenciales incorrectas o cuenta no autorizada.";
-    errorEl.classList.remove("hidden");
-    return;
-  }
-
-  errorEl.classList.add("hidden");
-  currentAdmin = { email: valid.email };
-  sessionStorage.setItem("catalogo_admin", JSON.stringify(currentAdmin));
-  closeModal("login-modal");
-  syncAdminUI();
 });
 
-document.getElementById("btn-logout").addEventListener("click", () => {
-  currentAdmin = null;
-  sessionStorage.removeItem("catalogo_admin");
-  syncAdminUI();
+document.getElementById("login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = document.getElementById("login-email").value.trim();
+  const pass = document.getElementById("login-password").value;
+  const errorEl = document.getElementById("login-error");
+  const submitBtn = document.getElementById("login-submit-btn");
+
+  errorEl.classList.add("hidden");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Verificando...";
+
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+    document.getElementById("login-form").reset();
+    closeModal("login-modal");
+  } catch (err) {
+    console.error("Error de login:", err);
+    errorEl.textContent = "Correo o contraseña incorrectos, o dominio no autorizado en Firebase.";
+    errorEl.classList.remove("hidden");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Ingresar al Panel";
+  }
+});
+
+document.getElementById("btn-logout").addEventListener("click", async () => {
+  await auth.signOut();
 });
 
 // ==========================================
-// GESTIÓN DE PRODUCTOS Y SECCIONES (ADMIN)
+// SUBIDA DIRECTA DE FOTOS A CLOUDINARY
+// ==========================================
+async function uploadToCloudinary(file) {
+  const url = `https://api.cloudinary.com/v1_1/${STORE_CONFIG.CLOUDINARY_CLOUD_NAME}/image/upload`;
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", STORE_CONFIG.CLOUDINARY_UPLOAD_PRESET);
+
+  const response = await fetch(url, {
+    method: "POST",
+    body: formData
+  });
+
+  if (!response.ok) {
+    throw new Error("Error subiendo imagen a Cloudinary");
+  }
+
+  const data = await response.json();
+  // Optimización automática WebP y calidad automática de Cloudinary
+  return data.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
+}
+
+document.getElementById("product-image-files").addEventListener("change", async e => {
+  const files = Array.from(e.target.files);
+  if (files.length === 0) return;
+
+  const statusText = document.getElementById("upload-status-text");
+  const saveBtn = document.getElementById("save-product-btn");
+
+  isUploadingImages = true;
+  saveBtn.disabled = true;
+  statusText.classList.remove("hidden");
+
+  try {
+    for (let i = 0; i < files.length; i++) {
+      statusText.textContent = `Subiendo foto ${i + 1} de ${files.length} a la nube...`;
+      const secureUrl = await uploadToCloudinary(files[i]);
+      formImages.push(secureUrl);
+      renderFormImages();
+    }
+    statusText.textContent = "Fotos subidas correctamente.";
+    setTimeout(() => statusText.classList.add("hidden"), 2500);
+  } catch (err) {
+    console.error(err);
+    alert("Hubo un error subiendo las fotos. Verifica tu Cloud Name y Upload Preset Unsigned en config.js.");
+    statusText.classList.add("hidden");
+  } finally {
+    isUploadingImages = false;
+    saveBtn.disabled = false;
+    e.target.value = "";
+  }
+});
+
+// ==========================================
+// CRUD DE PRODUCTOS Y SECCIONES EN FIRESTORE
 // ==========================================
 function populateCategorySelect(selectedCat = "") {
   const select = document.getElementById("product-category");
+  if (sections.length === 0) {
+    select.innerHTML = `<option value="">Crea primero una sección (+)</option>`;
+    return;
+  }
   select.innerHTML = sections.map(s => `
-    <option value="${s}" ${s === selectedCat ? "selected" : ""}>${s}</option>
+    <option value="${s.name}" ${s.name === selectedCat ? "selected" : ""}>${s.name}</option>
   `).join("");
 }
 
@@ -382,46 +432,6 @@ function removeFormVariant(idx) {
   renderFormVariants();
 }
 
-// Carga de archivos locales con compresión ligera para almacenamiento
-document.getElementById("product-image-files").addEventListener("change", async e => {
-  const files = Array.from(e.target.files);
-  for (const file of files) {
-    const dataUrl = await compressImage(file);
-    formImages.push(dataUrl);
-  }
-  e.target.value = "";
-  renderFormImages();
-});
-
-function compressImage(file) {
-  return new Promise(resolve => {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const maxSide = 800;
-        let { width, height } = img;
-        if (width > maxSide || height > maxSide) {
-          if (width > height) {
-            height = Math.round((height * maxSide) / width);
-            width = maxSide;
-          } else {
-            width = Math.round((width * maxSide) / height);
-            height = maxSide;
-          }
-        }
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL("image/jpeg", 0.8));
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
 document.getElementById("btn-add-image-url").addEventListener("click", () => {
   const input = document.getElementById("product-image-url");
   const url = input.value.trim();
@@ -441,7 +451,7 @@ function openNewProductModal() {
   document.getElementById("product-id").value = "";
   document.getElementById("product-name").value = "";
   document.getElementById("product-price").value = "";
-  populateCategorySelect(sections[0] || "");
+  populateCategorySelect(sections[0] ? sections[0].name : "");
   formImages = [];
   formVariants = [];
   renderFormImages();
@@ -462,62 +472,99 @@ function openEditProduct(id) {
   openModal("product-modal");
 }
 
-function deleteProduct(id) {
+async function deleteProduct(id) {
   if (!confirm("¿Seguro que deseas eliminar este producto del catálogo?")) return;
-  products = products.filter(p => p.id !== id);
-  saveToStorage();
-  renderProducts();
+  try {
+    await db.collection("products").doc(id).delete();
+  } catch (err) {
+    console.error(err);
+    alert("No se pudo eliminar el producto. Verifica que tu sesión siga activa.");
+  }
 }
 
-document.getElementById("product-form").addEventListener("submit", e => {
+document.getElementById("product-form").addEventListener("submit", async e => {
   e.preventDefault();
+  if (isUploadingImages) {
+    alert("Espera a que terminen de subir las fotos.");
+    return;
+  }
   if (formImages.length === 0) {
     alert("Por favor agrega al menos una imagen del producto.");
+    return;
+  }
+
+  const category = document.getElementById("product-category").value;
+  if (!category) {
+    alert("Por favor crea o selecciona una sección antes de guardar.");
     return;
   }
 
   const id = document.getElementById("product-id").value;
   const name = document.getElementById("product-name").value.trim();
   const price = Number(document.getElementById("product-price").value);
-  const category = document.getElementById("product-category").value;
   const cleanVariants = formVariants.filter(v => v.name.trim() !== "");
 
-  if (id) {
-    const idx = products.findIndex(p => p.id === id);
-    if (idx !== -1) {
-      products[idx] = { ...products[idx], name, price, category, images: [...formImages], variants: cleanVariants };
-    }
-  } else {
-    products.unshift({
-      id: "prod-" + Date.now(),
-      name,
-      price,
-      category,
-      images: [...formImages],
-      variants: cleanVariants
-    });
-  }
+  const saveBtn = document.getElementById("save-product-btn");
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Guardando...";
 
-  saveToStorage();
-  closeModal("product-modal");
-  renderProducts();
+  try {
+    if (id) {
+      await db.collection("products").doc(id).update({
+        name,
+        price,
+        category,
+        images: [...formImages],
+        variants: cleanVariants,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } else {
+      await db.collection("products").add({
+        name,
+        price,
+        category,
+        images: [...formImages],
+        variants: cleanVariants,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+    closeModal("product-modal");
+  } catch (err) {
+    console.error(err);
+    alert("Error al guardar el producto en la nube.");
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Guardar Producto";
+  }
 });
 
-// Crear nueva sección
-document.getElementById("section-form").addEventListener("submit", e => {
+// Crear nueva sección en Firestore
+document.getElementById("section-form").addEventListener("submit", async e => {
   e.preventDefault();
   const input = document.getElementById("new-section-name");
   const name = input.value.trim();
   if (!name) return;
 
-  if (!sections.some(s => s.toLowerCase() === name.toLowerCase())) {
-    sections.push(name);
-    saveToStorage();
-    renderSections();
-    populateCategorySelect(name);
+  const btn = document.getElementById("save-section-btn");
+  btn.disabled = true;
+
+  try {
+    const exists = sections.some(s => s.name.toLowerCase() === name.toLowerCase());
+    if (!exists) {
+      await db.collection("sections").add({
+        name,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+    input.value = "";
+    closeModal("section-modal");
+    setTimeout(() => populateCategorySelect(name), 300);
+  } catch (err) {
+    console.error(err);
+    alert("Error creando la sección.");
+  } finally {
+    btn.disabled = false;
   }
-  input.value = "";
-  closeModal("section-modal");
 });
 
 // ==========================================
@@ -553,9 +600,8 @@ document.getElementById("search-input").addEventListener("input", e => {
   renderProducts();
 });
 
-// Inicialización
+// Arrancar la escucha en tiempo real
 if (window.location.hash === "#admin" && !currentAdmin) {
   openModal("login-modal");
 }
-renderSections();
-syncAdminUI();
+initRealtimeListeners();
