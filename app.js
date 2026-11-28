@@ -1,11 +1,18 @@
-/**
- * LÓGICA DE PRODUCCIÓN: FIREBASE AUTH + FIRESTORE + CLOUDINARY
- */
+  // Inicializar Firebase
+  firebase.initializeApp(STORE_CONFIG.FIREBASE_CONFIG);
 
-// Inicializar Firebase
-firebase.initializeApp(STORE_CONFIG.FIREBASE_CONFIG);
-const auth = firebase.auth();
-const db = firebase.firestore();
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+  // Mantener la sesión solo mientras la pestaña esté abierta
+  auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
+    .then(() => {
+      console.log("Persistencia de sesión configurada");
+    })
+    .catch((error) => {
+      console.error("Error configurando la sesión:", error);
+    });
+
 
 // Aplicar nombre de la tienda en encabezado y footer
 document.title = `${STORE_CONFIG.STORE_NAME} — Catálogo Digital`;
