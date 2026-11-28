@@ -1,5 +1,6 @@
 const STORE_CONFIG = {
   STORE_NAME: "Papelería y Variedades LA MARQUESA",
+
   WHATSAPP_NUMBER: "573206778039",
 
   CLOUDINARY_CLOUD_NAME: "gopcdzik",
