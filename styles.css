@@ -1,20 +1,304 @@
-/* Estilos complementarios al sistema Tailwind */
+/* =========================================================
+   LA MARQUESA — SISTEMA CENTRALIZADO DE ESTILOS
+   Layout: Tailwind utilities
+   Identidad visual y componentes: este archivo
+   ========================================================= */
+
+/* 1. TOKENS: modifica aquí la identidad visual de la tienda */
+:root {
+  color-scheme: light;
+  --lm-font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --lm-primary: #4f46e5;
+  --lm-primary-hover: #4338ca;
+  --lm-primary-soft: #eef2ff;
+  --lm-primary-text: #4f46e5;
+
+  --lm-success: #059669;
+  --lm-success-hover: #047857;
+  --lm-danger: #dc2626;
+  --lm-danger-soft: #fef2f2;
+
+  --lm-page: #f8fafc;
+  --lm-surface: #ffffff;
+  --lm-surface-muted: #f1f5f9;
+  --lm-surface-soft: #f8fafc;
+
+  --lm-text: #1e293b;
+  --lm-text-strong: #0f172a;
+  --lm-text-muted: #64748b;
+  --lm-text-subtle: #94a3b8;
+
+  --lm-border: #e2e8f0;
+  --lm-border-strong: #cbd5e1;
+
+  --lm-radius-sm: .5rem;
+  --lm-radius-md: .75rem;
+  --lm-radius-lg: 1rem;
+  --lm-radius-xl: 1.25rem;
+  --lm-radius-2xl: 1.5rem;
+  --lm-radius-pill: 999px;
+
+  --lm-shadow-sm: 0 1px 2px rgb(15 23 42 / .06);
+  --lm-shadow-md: 0 4px 12px rgb(15 23 42 / .08);
+  --lm-shadow-lg: 0 18px 45px rgb(15 23 42 / .18);
+
+  --lm-transition: 180ms ease;
+  --lm-focus: 0 0 0 3px rgb(79 70 229 / .18);
+}
+
+/* 2. Base */
+html { scroll-behavior: smooth; }
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--lm-font);
+  background: var(--lm-page);
+  color: var(--lm-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--lm-primary-soft); color: var(--lm-text-strong); }
+:focus-visible { outline: none; box-shadow: var(--lm-focus); }
 
-/* Ocultar barra de desplazamiento horizontal en pestañas móviles */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+/* 3. Reasignación de paleta Tailwind a tokens del proyecto.
+   Así se conserva el HTML/JS existente y se cambia el tema aquí. */
+.bg-white { background-color: var(--lm-surface) !important; }
+.bg-slate-50 { background-color: var(--lm-page) !important; }
+.bg-slate-100 { background-color: var(--lm-surface-muted) !important; }
+.bg-slate-800 { background-color: #1e293b !important; }
+.bg-slate-900 { background-color: var(--lm-text-strong) !important; }
+.bg-indigo-50 { background-color: var(--lm-primary-soft) !important; }
+.bg-indigo-600 { background-color: var(--lm-primary) !important; }
+.bg-emerald-400 { background-color: #34d399 !important; }
+.bg-emerald-600 { background-color: var(--lm-success) !important; }
+.bg-red-50 { background-color: var(--lm-danger-soft) !important; }
+.bg-red-600 { background-color: var(--lm-danger) !important; }
+.bg-transparent { background-color: transparent !important; }
 
-/* Transición suave en tarjetas de producto */
+.text-white { color: #fff !important; }
+.text-slate-300 { color: #cbd5e1 !important; }
+.text-slate-400 { color: var(--lm-text-subtle) !important; }
+.text-slate-500 { color: var(--lm-text-muted) !important; }
+.text-slate-600 { color: #475569 !important; }
+.text-slate-700 { color: #334155 !important; }
+.text-slate-800 { color: var(--lm-text) !important; }
+.text-slate-900 { color: var(--lm-text-strong) !important; }
+.text-indigo-600 { color: var(--lm-primary-text) !important; }
+.text-red-500, .text-red-600 { color: var(--lm-danger) !important; }
+
+.border-slate-100 { border-color: #f1f5f9 !important; }
+.border-slate-200, .border-slate-200\/80 { border-color: var(--lm-border) !important; }
+.border-slate-300 { border-color: var(--lm-border-strong) !important; }
+.border-slate-700 { border-color: #334155 !important; }
+.border-indigo-500 { border-color: var(--lm-primary) !important; }
+.border-t-indigo-600 { border-top-color: var(--lm-primary) !important; }
+
+.hover\:bg-indigo-500:hover { background-color: var(--lm-primary-hover) !important; }
+.hover\:bg-indigo-700:hover { background-color: var(--lm-primary-hover) !important; }
+.hover\:bg-emerald-700:hover { background-color: var(--lm-success-hover) !important; }
+.hover\:bg-slate-200:hover { background-color: #e2e8f0 !important; }
+.hover\:bg-slate-700:hover { background-color: #334155 !important; }
+.hover\:bg-slate-800:hover { background-color: #1e293b !important; }
+.hover\:bg-red-100:hover { background-color: #fee2e2 !important; }
+.hover\:text-red-700:hover { color: #b91c1c !important; }
+.hover\:text-slate-600:hover { color: #475569 !important; }
+.hover\:text-white:hover { color: #fff !important; }
+.focus\:border-indigo-500:focus { border-color: var(--lm-primary) !important; }
+.focus\:ring-indigo-500:focus { --tw-ring-color: var(--lm-primary) !important; }
+
+/* 4. Encabezado y navegación */
+header {
+  background: var(--lm-surface);
+  border-color: var(--lm-border);
+}
+#store-title {
+  color: var(--lm-text-strong);
+  letter-spacing: -.035em;
+}
+#search-input {
+  background: var(--lm-surface-muted);
+  border: 1px solid transparent;
+  border-radius: var(--lm-radius-lg);
+  color: var(--lm-text);
+  transition: background var(--lm-transition), border-color var(--lm-transition), box-shadow var(--lm-transition);
+}
+#search-input::placeholder { color: var(--lm-text-subtle); }
+#search-input:focus {
+  background: var(--lm-surface);
+  border-color: var(--lm-primary);
+  box-shadow: var(--lm-focus);
+}
+#category-filters button {
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: var(--lm-radius-pill);
+  transition: background var(--lm-transition), color var(--lm-transition), border-color var(--lm-transition);
+}
+#category-filters button:hover { border-color: var(--lm-border-strong); }
+
+/* 5. Tarjetas de producto */
 .product-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--lm-surface);
+  border: 1px solid var(--lm-border);
+  border-radius: var(--lm-radius-2xl);
+  box-shadow: var(--lm-shadow-sm);
+  overflow: hidden;
+  transition: transform var(--lm-transition), box-shadow var(--lm-transition), border-color var(--lm-transition);
 }
 .product-card:hover {
-  transform: translateY(-3px);}
+  transform: translateY(-3px);
+  box-shadow: var(--lm-shadow-md);
+  border-color: var(--lm-border-strong);
+}
+.product-card img { transition: transform 300ms ease; }
+.product-card:hover img { transform: scale(1.025); }
+.product-card h3 { line-height: 1.45; }
+.product-card .line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 6. Botones: estilos compartidos */
+button, a { -webkit-tap-highlight-color: transparent; }
+#btn-open-product-modal,
+#save-product-btn,
+#login-submit-btn,
+#detail-whatsapp-btn {
+  transition: background var(--lm-transition), transform var(--lm-transition), box-shadow var(--lm-transition);
+}
+#btn-open-product-modal:hover,
+#save-product-btn:hover,
+#login-submit-btn:hover,
+#detail-whatsapp-btn:hover {
+  box-shadow: var(--lm-shadow-md);
+}
+#btn-open-product-modal:active,
+#save-product-btn:active,
+#login-submit-btn:active,
+#detail-whatsapp-btn:active { transform: translateY(1px); }
+
+/* 7. Formularios */
+input, select, textarea {
+  color: var(--lm-text);
+}
+input::placeholder, textarea::placeholder { color: var(--lm-text-subtle); }
+input:not([type="file"]):not([type="hidden"]),
+select, textarea {
+  transition: border-color var(--lm-transition), box-shadow var(--lm-transition), background var(--lm-transition);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--lm-primary) !important;
+  box-shadow: var(--lm-focus);
+}
+input[type="file"] { color: var(--lm-text-muted); }
+input[type="file"]::file-selector-button {
+  border: 0;
+  border-radius: var(--lm-radius-sm);
+  padding: .45rem .75rem;
+  margin-right: .75rem;
+  background: var(--lm-surface-muted);
+  color: var(--lm-text);
+  cursor: pointer;
+}
+
+/* 8. Bloques de carga de fotos y variantes */
+#product-form > div > .bg-slate-50,
+#product-form .bg-slate-50 {
+  border-radius: var(--lm-radius-lg);
+}
+#form-images-preview img,
+#detail-thumbnails img {
+  border-radius: var(--lm-radius-md);
+}
+#form-images-preview button,
+#detail-thumbnails button {
+  transition: border-color var(--lm-transition), transform var(--lm-transition), box-shadow var(--lm-transition);
+}
+#form-images-preview button:hover,
+#detail-thumbnails button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--lm-shadow-sm);
+}
+
+/* 9. Modales y barra administrativa */
+#admin-bar {
+  background: var(--lm-text-strong);
+  box-shadow: var(--lm-shadow-md);
+}
+#admin-bar button { border-radius: var(--lm-radius-md); }
+#detail-modal, #login-modal, #product-modal, #section-modal {
+  background: rgb(15 23 42 / .64);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+#detail-modal > div,
+#login-modal > div,
+#product-modal > div,
+#section-modal > div {
+  border: 1px solid rgb(226 232 240 / .75);
+  border-radius: var(--lm-radius-2xl);
+  box-shadow: var(--lm-shadow-lg);
+}
+#close-detail-modal,
+#close-login-modal,
+#close-product-modal {
+  transition: color var(--lm-transition), background var(--lm-transition), transform var(--lm-transition);
+}
+#close-detail-modal:hover,
+#close-login-modal:hover,
+#close-product-modal:hover { transform: rotate(3deg); }
+
+/* 10. Detalle del producto */
+#detail-category {
+  color: var(--lm-primary-text);
+  background: var(--lm-primary-soft);
+  border-radius: var(--lm-radius-sm);
+}
+#detail-main-img { object-fit: contain; }
+#detail-whatsapp-btn {
+  background: var(--lm-success);
+  border-radius: var(--lm-radius-lg);
+}
+#detail-whatsapp-btn:hover { background: var(--lm-success-hover); }
+
+/* 11. Pie de página */
+footer {
+  background: var(--lm-surface);
+  border-color: var(--lm-border);
+}
+footer button { transition: color var(--lm-transition); }
+
+/* 12. Estados */
+#loading-state .animate-spin {
+  border-color: var(--lm-border);
+  border-top-color: var(--lm-primary);
+}
+#empty-state {
+  color: var(--lm-text-muted);
+}
+#login-error { color: var(--lm-danger); }
+
+/* 13. Accesibilidad y móviles */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 640px) {
+  #admin-bar { position: sticky; }
+  #product-modal > div, #detail-modal > div {
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+}
