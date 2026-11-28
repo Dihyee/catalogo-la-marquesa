@@ -136,14 +136,41 @@ function renderProducts() {
     return matchSec && (matchName || matchVariant);
   });
 
-  if (filtered.length === 0) {
+  // Ordenar productos
+  const sortMode = document.getElementById("sort-products")?.value || "default";
+
+  const sorted = [...filtered];
+
+  if (sortMode === "price-asc") {
+    sorted.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+
+  } else if (sortMode === "price-desc") {
+    sorted.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+
+  } else if (sortMode === "name-asc") {
+    sorted.sort((a, b) =>
+      (a.name || "").localeCompare(b.name || "", "es", {
+        sensitivity: "base"
+      })
+    );
+
+  } else if (sortMode === "name-desc") {
+    sorted.sort((a, b) =>
+      (b.name || "").localeCompare(a.name || "", "es", {
+        sensitivity: "base"
+      })
+    );
+  }
+
+  if (sorted.length === 0) {
     grid.innerHTML = "";
     emptyState.classList.remove("hidden");
     return;
   }
 
   emptyState.classList.add("hidden");
-  grid.innerHTML = filtered.map(p => {
+
+  grid.innerHTML = sorted.map(p => {
     const mainImg = p.images && p.images.length > 0
       ? p.images[0]
       : "https://via.placeholder.com/400x400?text=Sin+Imagen";
@@ -652,6 +679,10 @@ document.getElementById("close-section-modal").addEventListener("click", () => c
 
 document.getElementById("search-input").addEventListener("input", e => {
   searchQuery = e.target.value;
+  renderProducts();
+});
+
+document.getElementById("sort-products").addEventListener("change", () => {
   renderProducts();
 });
 
